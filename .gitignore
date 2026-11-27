@@ -1,0 +1,7 @@
+*.pyc
+__pycache__/
+.DS_Store
+*.key
+.env*
+hq/comms/approval-queue/EMERGENCY_FREEZE.flag
+hq/telemetry/*.tmp

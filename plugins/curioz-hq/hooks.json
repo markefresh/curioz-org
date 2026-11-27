@@ -1,0 +1,44 @@
+{
+  "curioz-secret-and-governance-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/secret_scan_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "curioz-tier-authority-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|mcp_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/tier_authority_gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "curioz-audit-and-reflex-logger": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file|mcp_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/audit_and_reflex_logger.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "curioz-hq",
+  "displayName": "Curioz — Executive HQ & Governance Spine",
+  "version": "0.1.0",
+  "description": "Curioz S-Corp executive headquarters: CEO Operating Partner, Chief of Staff, CFO, sandbox-safe HQ memory MCP, and fail-closed zero-trust safety hooks.",
+  "author": "Elizabeth & Mark (Curioz, Inc.)",
+  "suggestedPrompts": [
+    "Check Curioz HQ budget status and active Board resolutions",
+    "Convene the Phase 0 executive triad (Elena, Nadia, Victor) to review Hearth & Podcast launch readiness",
+    "Create a Tier 3 Board approval ticket and log a strategic decision with forecast metrics"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-11-27",
+  "currency": "USD",
+  "total_capital_usd": 800000,
+  "governance": {
+    "fortress_reserve_usd": 200000,
+    "fortress_mode_cash_floor_usd": 250000,
+    "tier2_single_max_usd": 1000,
+    "tier2_monthly_discretionary_max_usd": 3000,
+    "tier2_saas_monthly_max_usd": 250,
+    "tier3a_single_max_usd": 5000,
+    "tier3_approvers_required": 1,
+    "partner_fyi_threshold_usd": 5000,
+    "valid_directors": ["elizabeth", "mark"],
+    "year1_founder_draw_usd": 0,
+    "burn_variance_freeze_pct": 15
+  },
+  "buckets": {
+    "fortress_reserve": {
+      "label": "Bucket 1: Fortress Cash Reserve",
+      "allocated_usd": 200000,
+      "unlocked_usd": 0,
+      "spent_usd": 0,
+      "status": "LOCKED"
+    },
+    "fixed_hq_spine_24m": {
+      "label": "Bucket 2: Fixed Corporate Spine (24 Mo)",
+      "allocated_usd": 80000,
+      "unlocked_usd": 40000,
+      "spent_usd": 0,
+      "status": "ACTIVE_YEAR1"
+    },
+    "hearth_app": {
+      "label": "Bucket 3: Hearth App (H1 $40K / H2 $80K / H3 $120K)",
+      "allocated_usd": 240000,
+      "unlocked_usd": 0,
+      "spent_usd": 0,
+      "status": "PENDING_H1_TRANCHE"
+    },
+    "podcast_studio": {
+      "label": "Bucket 4: Podcast Studio (P1 $20K / P2 $40K)",
+      "allocated_usd": 60000,
+      "unlocked_usd": 0,
+      "spent_usd": 0,
+      "status": "PENDING_P1_TRANCHE"
+    },
+    "physical_products": {
+      "label": "Bucket 5: Physical Products (M1 $15K / M2 $65K)",
+      "allocated_usd": 80000,
+      "unlocked_usd": 0,
+      "spent_usd": 0,
+      "status": "LOCKED_UNTIL_P3_TRACTION_GATE"
+    },
+    "moonshot_pool": {
+      "label": "Bucket 6: Asymmetric Moonshot Pool ($40K Micro-Bets / $100K Breakout)",
+      "allocated_usd": 140000,
+      "unlocked_usd": 0,
+      "spent_usd": 0,
+      "status": "PENDING_PHASE2"
+    }
+  }
+}
