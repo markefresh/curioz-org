@@ -12,7 +12,10 @@ ventures:
     git_branch: feat/multi-household-cloud
     cloud_run_service: hearth-family-os
     production_url: https://hearth-family-os-547194545909.us-central1.run.app
-    deployed_revision: hearth-family-os-00011-5hl
+    deployed_revision: hearth-family-os-00014-m5w
+    last_deployed_utc: "2026-11-28T20:20:34Z"
+    git_head_sha: 6ae2163
+    git_push_status: committed_locally_pending_pat_repo_scope
     curioz_memory_dir: /Users/marksmith/Downloads/Home App/.curioz
     brand_memory_dir: /Users/marksmith/Downloads/Home App/.brand
     capital_bucket: hearth_app
