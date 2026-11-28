@@ -1,0 +1,36 @@
+# Curioz, Inc. — Connected Venture Registry
+# Links Global HQ (~/dev/curioz-org/hq) to active venture workspaces
+
+ventures:
+  terrace:
+    venture_id: hearth
+    brand_name: Terrace
+    legacy_codename: Hearth
+    stage: founder_dogfooding_beta
+    workspace_path: /Users/marksmith/Downloads/Home App
+    antigravity_project_id: e2d5c358-e87f-49bc-8a15-838a874a30cb
+    git_branch: feat/multi-household-cloud
+    cloud_run_service: hearth-family-os
+    production_url: https://hearth-family-os-547194545909.us-central1.run.app
+    deployed_revision: hearth-family-os-00011-5hl
+    curioz_memory_dir: /Users/marksmith/Downloads/Home App/.curioz
+    brand_memory_dir: /Users/marksmith/Downloads/Home App/.brand
+    capital_bucket: hearth_app
+    tranche_status: H1 ($40K) ticket 20261127T222207Z-hearth-h1-tranche-release (pending HQ ledger sync)
+    owners:
+      product: curioz-cpo
+      engineering: curioz-cto
+      security: curioz-security
+      qa: curioz-qa
+      brand: brand-ceo
+
+  podcast:
+    venture_id: curioz-podcast
+    brand_name: Curioz Podcast (Title TBD)
+    stage: pre_batch_01_prep
+    vault_file: /Users/marksmith/dev/curioz-org/hq/media/podcast_vault.json
+    capital_bucket: podcast_studio
+    owners:
+      media: curioz-podcast
+      growth: growth-lead
+      pr: pr-narrative-lead
