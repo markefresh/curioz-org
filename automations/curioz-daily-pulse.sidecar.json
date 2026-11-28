@@ -1,7 +1,7 @@
 {
   "builtin": "schedule",
   "args": [
-    "CRON_TZ=America/Chicago 0 8 * * 1-5",
+    "CRON_TZ=America/Chicago 0 5 * * 1-5",
     "agentapi",
     "new-conversation",
     "--",
@@ -9,7 +9,7 @@
   ],
   "restart_policy": "always",
   "display_name": "Curioz Daily Executive Pulse",
-  "description": "Weekdays at 8:00 AM America/Chicago: produces a <=150-word exception-only cash and approval pulse (Tier 0-1 only).",
+  "description": "Weekdays at 5:00 AM America/Chicago: produces a <=150-word exception-only cash and approval pulse (Tier 0-1 only).",
   "agent_permissions": {
     "access_grants": [
       "mcp(curioz-hq_curioz-hq-memory/hq_check_budget_status)",
