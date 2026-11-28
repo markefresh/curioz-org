@@ -1,0 +1,21 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/Chicago 0 16 * * 5",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Act as curioz-cos (Nadia Al-Mansoor). Use curioz-hq-memory (hq_check_budget_status, hq_list_docs, hq_read_doc) to review DECISION_LOG.jsonl, PORTFOLIO_OKRS.md, and recent memos, then write a <=600-word Weekly Executive Brief via hq_write_memo (kind='weekly_brief', slug='weekly-brief') preserving all active dissents verbatim."
+  ],
+  "restart_policy": "always",
+  "display_name": "Curioz Weekly Executive Brief",
+  "description": "Fridays at 4:00 PM America/Chicago: compiles a <=600-word Weekly Executive Brief for Monday review (Tier 0-1 only).",
+  "agent_permissions": {
+    "access_grants": [
+      "mcp(curioz-hq_curioz-hq-memory/hq_check_budget_status)",
+      "mcp(curioz-hq_curioz-hq-memory/hq_list_docs)",
+      "mcp(curioz-hq_curioz-hq-memory/hq_read_doc)",
+      "mcp(curioz-hq_curioz-hq-memory/hq_write_memo)"
+    ]
+  }
+}

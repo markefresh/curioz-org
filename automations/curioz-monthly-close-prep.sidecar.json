@@ -1,0 +1,21 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/Chicago 0 8 1 * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Act as curioz-cfo (Victor Alvarez) and curioz-cos (Nadia Al-Mansoor). Use curioz-treasury-mcp (treasury_get_barbell_snapshot, treasury_monthly_close_checklist) and curioz-hq-memory (hq_read_doc, hq_write_memo) to stage a <=5-page Monthly Close & CCIL Board Packet draft (kind='board_packet', slug='monthly-close-draft')."
+  ],
+  "restart_policy": "always",
+  "display_name": "Curioz Monthly Close & CCIL Prep",
+  "description": "1st of every month at 8:00 AM America/Chicago: stages the <=5-page Monthly Close & CCIL Board Packet draft (Tier 0-1 only).",
+  "agent_permissions": {
+    "access_grants": [
+      "mcp(curioz-hq_curioz-treasury-mcp/treasury_get_barbell_snapshot)",
+      "mcp(curioz-hq_curioz-treasury-mcp/treasury_monthly_close_checklist)",
+      "mcp(curioz-hq_curioz-hq-memory/hq_read_doc)",
+      "mcp(curioz-hq_curioz-hq-memory/hq_write_memo)"
+    ]
+  }
+}

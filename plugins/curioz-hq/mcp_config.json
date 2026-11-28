@@ -8,6 +8,15 @@
       "env": {
         "CURIOZ_HQ_DIR": "/Users/marksmith/dev/curioz-org/hq"
       }
+    },
+    "curioz-treasury-mcp": {
+      "command": "python3",
+      "args": [
+        "/Users/marksmith/.gemini/config/plugins/curioz-hq/mcp/curioz_treasury_mcp.py"
+      ],
+      "env": {
+        "CURIOZ_HQ_DIR": "/Users/marksmith/dev/curioz-org/hq"
+      }
     }
   }
 }

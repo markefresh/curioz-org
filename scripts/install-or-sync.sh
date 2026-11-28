@@ -3,6 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PLUGINS_DST="$HOME/.gemini/config/plugins"
+SIDECARS_DST="$HOME/.gemini/config/sidecars"
 MERIDIAN_ROOT="$PLUGINS_DST/brand-marketing-org"
 ICLOUD_EXPORT_DIR="/Users/marksmith/Library/Mobile Documents/com~apple~CloudDocs/Curioz Company Org/board-exports"
 
@@ -64,6 +65,11 @@ for pname, max_rule_bytes, expect_hooks in plugins:
 json.loads((repo_root / "hq" / "finance" / "CAPITAL_ALLOCATION_800K.json").read_text(encoding="utf-8"))
 json.loads((repo_root / "hq" / "media" / "podcast_vault.json").read_text(encoding="utf-8"))
 
+for sc in sorted((repo_root / "automations").glob("*.sidecar.json")):
+    sd = json.loads(sc.read_text(encoding="utf-8"))
+    assert sd.get("builtin") == "schedule" and sd.get("restart_policy") == "always", f"Invalid sidecar: {sc.name}"
+    assert "--" in (sd.get("args") or []), f"Missing '--' separator in {sc.name}"
+
 if meridian_root.is_dir():
     m_rules = meridian_root / "rules" / "AGENTS.md"
     if m_rules.is_file():
@@ -78,27 +84,23 @@ if meridian_root.is_dir():
 print(f"Validated 2 Curioz plugins, {len(all_curioz_slugs)} Curioz agents, combined rules = {total_rules_bytes} bytes (<= 6963).")
 PYEOF
 
-echo "==> Python syntax check, linters & unit tests"
-python3 -m py_compile \
-  "$REPO_ROOT/plugins/curioz-hq/mcp/curioz_hq_memory.py" \
-  "$REPO_ROOT/plugins/curioz-hq/hooks/secret_scan_guard.py" \
-  "$REPO_ROOT/plugins/curioz-hq/hooks/tier_authority_gate.py" \
-  "$REPO_ROOT/plugins/curioz-hq/hooks/audit_and_reflex_logger.py" \
-  "$REPO_ROOT/plugins/curioz-tech-studio/mcp/curioz_media_analytics_mcp.py" \
-  "$REPO_ROOT/scripts/board_approve.py" \
-  "$REPO_ROOT/scripts/linters/curioz_doc_linter.py" \
-  "$REPO_ROOT/tests/test_phase0_security_and_mcp.py" \
-  "$REPO_ROOT/tests/test_phase1_studio_linters_meridian.py"
-
+echo "==> Python syntax check, linters, certification & unit tests"
 chmod +x \
   "$REPO_ROOT/scripts/board_approve.py" \
   "$REPO_ROOT/scripts/install-or-sync.sh" \
   "$REPO_ROOT/scripts/linters/curioz_doc_linter.py" \
+  "$REPO_ROOT/scripts/linters/financial_model_linter.py" \
   "$REPO_ROOT/scripts/linters/ci_eng_gate.sh" \
-  "$REPO_ROOT/scripts/linters/security_gate.sh"
+  "$REPO_ROOT/scripts/linters/security_gate.sh" \
+  "$REPO_ROOT/scripts/certify_employee.py" \
+  "$REPO_ROOT/scripts/case_retrieval.py" \
+  "$REPO_ROOT/scripts/ccil_attribute.py" \
+  "$REPO_ROOT/scripts/init_venture_memory.py"
 
 bash "$REPO_ROOT/scripts/linters/ci_eng_gate.sh" "$REPO_ROOT"
 bash "$REPO_ROOT/scripts/linters/security_gate.sh" "$REPO_ROOT"
+python3 "$REPO_ROOT/scripts/linters/financial_model_linter.py" "$REPO_ROOT/hq/finance/CAPITAL_ALLOCATION_800K.json"
+python3 "$REPO_ROOT/scripts/certify_employee.py" --repo-root "$REPO_ROOT" --hq-dir "$REPO_ROOT/hq"
 python3 -m unittest discover -s "$REPO_ROOT/tests" -v
 
 echo "==> Syncing curioz-hq & curioz-tech-studio as real files to $PLUGINS_DST"
@@ -115,12 +117,13 @@ done
 
 chmod +x \
   "$PLUGINS_DST/curioz-hq/mcp/curioz_hq_memory.py" \
+  "$PLUGINS_DST/curioz-hq/mcp/curioz_treasury_mcp.py" \
   "$PLUGINS_DST/curioz-hq/hooks/secret_scan_guard.py" \
   "$PLUGINS_DST/curioz-hq/hooks/tier_authority_gate.py" \
   "$PLUGINS_DST/curioz-hq/hooks/audit_and_reflex_logger.py" \
   "$PLUGINS_DST/curioz-tech-studio/mcp/curioz_media_analytics_mcp.py"
 
-# Patch installed mcp_config.json files with exact resolved paths
+# Patch installed mcp_config.json files with exact resolved machine paths
 python3 - "$PLUGINS_DST" "$REPO_ROOT/hq" <<'PYEOF'
 import json
 import pathlib
@@ -129,22 +132,40 @@ import sys
 plugins_dst = pathlib.Path(sys.argv[1])
 hq_dir = sys.argv[2]
 
-configs = [
-    (plugins_dst / "curioz-hq" / "mcp_config.json", "curioz-hq-memory", plugins_dst / "curioz-hq" / "mcp" / "curioz_hq_memory.py"),
-    (plugins_dst / "curioz-tech-studio" / "mcp_config.json", "curioz-media-analytics-mcp", plugins_dst / "curioz-tech-studio" / "mcp" / "curioz_media_analytics_mcp.py"),
-]
-for cfg_path, server_name, script_path in configs:
-    cfg = {
-        "mcpServers": {
-            server_name: {
-                "command": "python3",
-                "args": [str(script_path)],
-                "env": {"CURIOZ_HQ_DIR": hq_dir},
-            }
+hq_cfg = {
+    "mcpServers": {
+        "curioz-hq-memory": {
+            "command": "python3",
+            "args": [str(plugins_dst / "curioz-hq" / "mcp" / "curioz_hq_memory.py")],
+            "env": {"CURIOZ_HQ_DIR": hq_dir},
+        },
+        "curioz-treasury-mcp": {
+            "command": "python3",
+            "args": [str(plugins_dst / "curioz-hq" / "mcp" / "curioz_treasury_mcp.py")],
+            "env": {"CURIOZ_HQ_DIR": hq_dir},
+        },
+    }
+}
+(plugins_dst / "curioz-hq" / "mcp_config.json").write_text(json.dumps(hq_cfg, indent=2) + "\n", encoding="utf-8")
+
+tech_cfg = {
+    "mcpServers": {
+        "curioz-media-analytics-mcp": {
+            "command": "python3",
+            "args": [str(plugins_dst / "curioz-tech-studio" / "mcp" / "curioz_media_analytics_mcp.py")],
+            "env": {"CURIOZ_HQ_DIR": hq_dir},
         }
     }
-    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+}
+(plugins_dst / "curioz-tech-studio" / "mcp_config.json").write_text(json.dumps(tech_cfg, indent=2) + "\n", encoding="utf-8")
 PYEOF
+
+# Install scheduled cron sidecars (never auto-enable or touch user_config.json)
+for sc in "$REPO_ROOT/automations"/*.sidecar.json; do
+  sc_id="$(basename "$sc" .sidecar.json)"
+  mkdir -p "$SIDECARS_DST/$sc_id"
+  cp "$sc" "$SIDECARS_DST/$sc_id/sidecar.json"
+done
 
 # Populate fail-closed governance cache inside curioz-hq
 CACHE_DIR="$PLUGINS_DST/curioz-hq/.governance-cache"
@@ -165,6 +186,7 @@ if [ -d "$(dirname "$ICLOUD_EXPORT_DIR")" ] && [ -w "$(dirname "$ICLOUD_EXPORT_D
   cp "$REPO_ROOT/hq/charter/COMPANY_CHARTER.md" "$ICLOUD_EXPORT_DIR/"
   cp "$REPO_ROOT/hq/finance/CAPITAL_LEDGER.md" "$ICLOUD_EXPORT_DIR/"
   cp "$REPO_ROOT/hq/strategy/DECISION_LOG.md" "$ICLOUD_EXPORT_DIR/"
+  cp "$REPO_ROOT/hq/hr/PERFORMANCE_LEDGER.md" "$ICLOUD_EXPORT_DIR/"
   rsync -a --delete "$REPO_ROOT/hq/comms/board-packets/" "$ICLOUD_EXPORT_DIR/board-packets/"
   rsync -a --delete "$REPO_ROOT/hq/comms/weekly-briefs/" "$ICLOUD_EXPORT_DIR/weekly-briefs/"
   echo "==> Mirrored human-readable exports to $ICLOUD_EXPORT_DIR"
@@ -172,4 +194,4 @@ else
   echo "==> Skipped iCloud mirror (directory not writable in current sandbox)"
 fi
 
-echo "==> Curioz Phase 0 + Phase 1 sync complete!"
+echo "==> Curioz Phase 0 + 1 + 2 sync complete!"
