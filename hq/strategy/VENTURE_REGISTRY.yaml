@@ -15,7 +15,7 @@ ventures:
     deployed_revision: hearth-family-os-00014-m5w
     last_deployed_utc: "2026-11-28T20:20:34Z"
     git_head_sha: 6ae2163
-    git_push_status: committed_locally_pending_pat_repo_scope
+    git_push_status: pushed_to_origin
     curioz_memory_dir: /Users/marksmith/Downloads/Home App/.curioz
     brand_memory_dir: /Users/marksmith/Downloads/Home App/.brand
     capital_bucket: hearth_app
