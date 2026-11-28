@@ -188,11 +188,14 @@ class Phase0SecurityAndMcpTests(unittest.TestCase):
         self.assertTrue(pending_file.is_file())
         self.assertTrue(ticket_data["ticket"]["partner_fyi_required"])
 
-        # Elizabeth signs via human-only CLI (Single-Director authority)
+        # Elizabeth signs via human-only CLI (Single-Director authority, isolated HOME)
+        cli_env = os.environ.copy()
+        cli_env["HOME"] = str(self.tmp)
         subprocess.run(
             ["python3", str(BOARD_CLI), "approve", str(pending_file), "--director", "elizabeth", "--key-dir", str(self.key_dir)],
             check=True,
             capture_output=True,
+            env=cli_env,
         )
         approved_files = list(pending_file.parent.glob("APPROVED-*.json"))
         self.assertEqual(len(approved_files), 1)

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "curioz-media-analytics-mcp": {
+      "command": "python3",
+      "args": [
+        "/Users/marksmith/.gemini/config/plugins/curioz-tech-studio/mcp/curioz_media_analytics_mcp.py"
+      ],
+      "env": {
+        "CURIOZ_HQ_DIR": "/Users/marksmith/dev/curioz-org/hq"
+      }
+    }
+  }
+}

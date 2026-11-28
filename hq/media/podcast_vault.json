@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "show_name": "Curioz Podcast (Title TBD)",
+  "target_prelaunch_buffer": 8,
+  "batch_cadence": "2-3 episodes per kid-free recording session (~1x/month)",
+  "pillars": [
+    "Blended Families & Real Relationships",
+    "Health, Fitness, Nutrition & Breathwork",
+    "Mental Health, Anxiety, Divorce & Radical Honesty",
+    "Playfulness, Curiosity & Contrarian Living"
+  ],
+  "episodes": []
+}

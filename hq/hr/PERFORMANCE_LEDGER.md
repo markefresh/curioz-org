@@ -1,16 +1,18 @@
-# Curioz Employee Performance Ledger (Phase 0 Triad)
+# Curioz Employee Performance Ledger (Phase 0 + Phase 1 Active Roster)
 
 Machine-readable source: `hq/hr/performance_ledger.jsonl`.
 
-## `curioz-ceo` — Elena Rostova (Executive Operating Partner & AI Managing Director)
-- **Reports To**: Real-World CEO **Elizabeth** & Board Co-Chair **Mark**
-- **Asymmetric KPI**: Fail on any "Committee Beige" compromise, missing kill criteria, or failure to push back on consensus slop.
-- **Current Coaching Mandate**: Enforce First-Answer Ban, Warm Founders / Ruthless Operators deal discipline, and the Elizabeth Network Guardrail.
+## `curioz-hq` (5 Active)
+- **`curioz-ceo` (Elena Rostova)**: Fail on Committee Beige or missing kill criteria.
+- **`curioz-cos` (Nadia Al-Mansoor)**: Fail if Weekly Brief > 600 words, Board Packet > 5 pages, or active dissent dropped.
+- **`curioz-cfo` (Victor Alvarez)**: Fail on silent overruns, commingled funds, or premature Beta AI UX throttling.
+- **`curioz-gc` (Arthur Pendelton)**: Fail on missed IP/USPTO/FTC exposure or blanket "No" without a compliant path.
+- **`curioz-research-ai` (Dr. Amara Okafor)**: Fail on consensus AI slop or unbenchmarked novelty without falsifiable tests.
 
-## `curioz-cos` — Nadia Al-Mansoor (Chief of Staff & Head of Internal Communications)
-- **Asymmetric KPI**: Fail if Weekly Brief exceeds 600 words, Board Packet exceeds 5 pages, or any active dissent is omitted.
-- **Current Coaching Mandate**: Protect Elizabeth & Mark's `<= 2.5–3 hrs/week` governance ceiling and surface crisp binary/trinary choices.
-
-## `curioz-cfo` — Victor Alvarez (CFO & S-Corp Controller)
-- **Asymmetric KPI**: Fail on silent budget overruns, commingled funds, or unverified margin math.
-- **Current Coaching Mandate**: Enforce `$800K` Barbell gates, instrument quiet Gemini token COGS during Beta without premature UX caps, and drive ruthless vendor math.
+## `curioz-tech-studio` (6 Active)
+- **`curioz-cpo` (Owen Gallagher)**: Fail on feature-factory PRDs lacking retention hypotheses or Day-1 viral loop hooks.
+- **`curioz-cto` (Kenji Watanabe)**: Fail on over-engineered microservices or missing Gemini runaway circuit breakers.
+- **`curioz-staff-dev` (Maya Patel)**: Fail on untested code, stubs, or `ci_eng_gate.sh` failures.
+- **`curioz-security` (Darius Mercer)**: Fail on hardcoded secrets, weak family-data isolation, or blockers lacking mitigations.
+- **`curioz-qa` (Hannah Cho)**: Fail on rubber-stamping happy paths or preventable P0 production escapes.
+- **`curioz-podcast` (Gabriel Osei)**: Fail on generic interview outlines, missed kid-free batch readiness, or missing Hearth bridge.

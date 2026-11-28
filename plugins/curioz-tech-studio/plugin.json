@@ -1,0 +1,12 @@
+{
+  "name": "curioz-tech-studio",
+  "displayName": "Curioz — Tech, Product & Podcast Studio",
+  "version": "0.1.0",
+  "description": "Curioz venture build engine: CPO, CTO, Staff Dev, Security, QA, Podcast Studio, PostHog/Podcast batch vault MCP, and deterministic shipping gates.",
+  "author": "Elizabeth & Mark (Curioz, Inc.)",
+  "suggestedPrompts": [
+    "Run a Tech Ship Pod sprint (CPO -> CTO -> Staff Dev -> Security/QA) for a Hearth feature",
+    "Prep our next 2-3 episode kid-free batch recording session toward the 6-8 episode Podcast vault",
+    "Audit Hearth Gemini AI telemetry, App Store IAP + Stripe billing, and viral K-factor hooks"
+  ]
+}
